@@ -55,6 +55,16 @@ The server will run on the specified port (default is 5000).
   - `GET /api/events` - Get all events
   - `POST /api/events` - Create a new event
 
+## Dependencies
+
+- bcryptjs: ^3.0.2
+- cors: ^2.8.5
+- dotenv: ^8.6.0
+- express: ^4.21.2
+- jsonwebtoken: ^8.5.1
+- mongodb: ^6.17.0
+- mongoose: ^5.13.23
+
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
