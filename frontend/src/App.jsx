@@ -7,7 +7,7 @@ import About from './pages/About';
 import Events from './pages/Events';
 import Membership from './pages/Membership';
 import Contact from './pages/Contact';
-import Login from './pages/Login';
+import Certificate from './pages/Certificate';
 import AdminDashboard from './pages/AdminDashboard';
 import './App.css';
 
@@ -22,10 +22,11 @@ const App = () => {
                     <Route path="/events" element={<Events />} />
                     <Route path="/membership" element={<Membership />} />
                     <Route path="/contact" element={<Contact />} />
-                    <Route path="/login" element={<Login />} />
+                    <Route path="/certificate" element={<Certificate />} />
                     <Route path="/admin" element={<AdminDashboard />} />
                 </Routes>
-                <Footer />
+                
+                
             </div>
         </Router>
     );

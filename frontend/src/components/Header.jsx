@@ -1,25 +1,40 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-// import './Header.css';
 
 const Header = () => {
-    return (
-        <header className="header">
-            <div className="logo">
-                <img src="/logo.png" alt="Logo" height={30} width={30}/>
-            </div>
-            <nav>
-                <ul>
-                    <li><Link to="/">Home</Link></li>
-                    <li><Link to="/about">About</Link></li>
-                    <li><Link to="/events">Events</Link></li>
-                    <li><Link to="/membership">Membership</Link></li>
-                    <li><Link to="/contact">Contact</Link></li>
-                    <li><Link to="/login">Login</Link></li>
-                </ul>
-            </nav>
-        </header>
-    );
+  return (
+    <header className="bg-gray-800 text-white">
+      <div className="container mx-auto px-4 py-4 flex justify-between items-center">
+        {/* Logo */}
+        <div className="flex items-center gap-2">
+          <img src="/logo.png" alt="Logo" height={30} width={30} />
+          <span className="text-lg font-semibold">ISTE MACE</span>
+        </div>
+
+        {/* Navigation */}
+        <nav>
+          <ul className="flex space-x-6 text-sm font-medium">
+            <li>
+              <Link to="/" className="hover:text-blue-400 transition-colors">Home</Link>
+            </li>
+            <li>
+              <Link to="/about" className="hover:text-blue-400 transition-colors">About</Link>
+            </li>
+            <li>
+              <Link to="/events" className="hover:text-blue-400 transition-colors">Events</Link>
+            </li>
+           <li>
+              <Link to="/certificate" className="hover:text-blue-400 transition-colors">Certificate</Link>
+            </li>
+            <li>
+              <Link to="/contact" className="hover:text-blue-400 transition-colors">Contact</Link>
+            </li>
+            
+          </ul>
+        </nav>
+      </div>
+    </header>
+  );
 };
 
 export default Header;
