@@ -29,7 +29,11 @@ router.post('/login', async (req, res) => {
         if (!isMatch) {
             return res.status(401).json({ message: 'Invalid credentials' });
         }
-        const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '1h' });
+        const token = jwt.sign(
+            { id: user._id, user_level: user.user_level },
+            process.env.JWT_SECRET,
+            { expiresIn: '1h' }
+        );
         res.json({ token, user_level: user.user_level });
     } catch (error) {
         res.status(500).json({ message: 'Error logging in', error });
