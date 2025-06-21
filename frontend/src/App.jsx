@@ -11,25 +11,31 @@ import Certificate from './pages/Certificate';
 import AdminDashboard from './pages/AdminDashboard';
 import './App.css';
 
+const LandingPage = () => (
+  <>
+    <Home />
+    <About />
+    <Events />
+    <Contact />
+  </>
+);
+
 const App = () => {
-    return (
-        <Router>
-            <div className="App">
-                <Header />
-                <Routes>
-                    <Route path="/" element={<Home />} />
-                    <Route path="/about" element={<About />} />
-                    <Route path="/events" element={<Events />} />
-                    <Route path="/membership" element={<Membership />} />
-                    <Route path="/contact" element={<Contact />} />
-                    <Route path="/certificate" element={<Certificate />} />
-                    <Route path="/admin" element={<AdminDashboard />} />
-                </Routes>
-                
-                
-            </div>
-        </Router>
-    );
+  return (
+    <Router>
+      <div className="App">
+        <Header />
+        <main>
+          <Routes>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/certificate" element={<Certificate />} />
+            <Route path="/admin" element={<AdminDashboard />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </Router>
+  );
 };
 
 export default App;
