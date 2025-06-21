@@ -50,7 +50,7 @@ const Contact = () => {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-white px-4 py-16 sm:px-6 lg:px-8">
+    <div id="contact" className="min-h-screen flex flex-col items-center justify-center bg-white px-4 py-16 sm:px-6 lg:px-8">
       <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black text-center mb-4">
         Contact Us
       </h1>
