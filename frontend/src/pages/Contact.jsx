@@ -14,7 +14,8 @@ const Contact = () => {
         </svg>
       ),
       title: "Phone",
-      details: ["+91 99454 67635"],
+      // Changed 'details' to an array of objects with 'text' and 'href'
+      details: [{ text: "+91 99454 67635", href: "tel:+919945467635" }],
       subtitle: "Call us anytime",
     },
     {
@@ -29,7 +30,8 @@ const Contact = () => {
         </svg>
       ),
       title: "Email",
-      details: ["istemace@gmail.com"],
+      // Changed 'details' to an array of objects with 'text' and 'href'
+      details: [{ text: "istemace@gmail.com", href: "mailto:istemace@gmail.com" }],
       subtitle: "Drop us a line",
     },
     {
@@ -44,7 +46,8 @@ const Contact = () => {
         </svg>
       ),
       title: "Response Time",
-      details: ["Within 24 hours"],
+      // Changed 'details' to an array of objects with 'text' and null 'href'
+      details: [{ text: "Within 24 hours", href: null }], // No href for response time
       subtitle: "We're quick to respond",
     },
   ];
@@ -69,10 +72,24 @@ const Contact = () => {
             </div>
             <h3 className="font-semibold text-lg text-gray-800 mb-1">{info.title}</h3>
             <p className="text-sm text-gray-500 mb-1">{info.subtitle}</p>
+            {/* Conditional rendering of <a> tag based on detail.href */}
             {info.details.map((detail, idx) => (
-              <p key={idx} className="text-gray-700 font-medium text-sm sm:text-base">
-                {detail}
-              </p>
+              detail.href ? ( // Conditionally render as link if href exists
+                <a
+                  key={idx}
+                  href={detail.href}
+                  className="text-gray-700 font-medium text-sm sm:text-base hover:underline hover:text-black transition-colors duration-200"
+                  // Open external http links in new tab, mailto/tel in same window
+                  target={detail.href.startsWith('http') ? '_blank' : '_self'}
+                  rel={detail.href.startsWith('http') ? 'noopener noreferrer' : ''}
+                >
+                  {detail.text}
+                </a>
+              ) : (
+                <p key={idx} className="text-gray-700 font-medium text-sm sm:text-base">
+                  {detail.text}
+                </p>
+              )
             ))}
           </div>
         ))}
