@@ -1,24 +1,31 @@
+import React from 'react';
+
 const TeamCard = ({ member }) => {
-  const { name, role, bio, image, email, linkedin} = member
+  // Correctly destructure 'imageUrl' to match your backend model
+  const { name, role, bio, imageUrl, email, linkedin } = member;
+
+  // Define your default placeholder SVG path
+  const DEFAULT_PROFILE_IMAGE = '/placeholder.svg'; // Points directly to your SVG in public/
+
+  // Function to handle image loading errors
+  const handleImageError = (e) => {
+    e.target.onerror = null; // Prevents infinite loop if placeholder also fails
+    e.target.src = DEFAULT_PROFILE_IMAGE; // Fallback to default SVG
+    e.target.classList.add('p-2'); // Optional: Add padding if the SVG needs it to look centered in the circle
+  };
 
   return (
     <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
       <div className="p-6 text-center">
         <div className="mb-4">
-          {image ? (
-            <img src={image || "/placeholder.svg"} alt={name} className="w-24 h-24 rounded-full mx-auto object-cover" />
-          ) : (
-            <div className="w-24 h-24 rounded-full mx-auto bg-gray-300 flex items-center justify-center">
-              <svg className="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                />
-              </svg>
-            </div>
-          )}
+          {/* Use imageUrl directly with fallback to DEFAULT_PROFILE_IMAGE and onError handler */}
+          <img
+            src={imageUrl || DEFAULT_PROFILE_IMAGE} // If imageUrl is falsy (null, undefined, empty string), use the default SVG
+            alt={name}
+            // Ensure these classes match your desired styling for the circular image
+            className="w-24 h-24 rounded-full mx-auto object-cover border-4 border-gray-100 shadow-md"
+            onError={handleImageError} // Call the error handler if the image fails to load (e.g., broken URL)
+          />
         </div>
 
         <h3 className="text-xl font-semibold text-gray-800 mb-1">{name}</h3>
@@ -52,11 +59,10 @@ const TeamCard = ({ member }) => {
               </svg>
             </a>
           )}
-
         </div>
       </div>
     </div>
-  )
+  );
 }
 
-export default TeamCard
+export default TeamCard;

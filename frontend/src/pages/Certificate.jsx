@@ -4,35 +4,43 @@ import React, { useState } from "react";
 
 const Certificate = () => {
   const [email, setEmail] = useState("");
-  const [certificateURL, setCertificateURL] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [certificatesFound, setCertificatesFound] = useState([]); // All certificates for the email 
+  const [activeCertificate, setActiveCertificate] = useState(null); // The currently displayed certificate
+  const [error, setError] = useState(""); // 
+  const [loading, setLoading] = useState(false); // 
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError("");
-    setCertificateURL("");
-    setLoading(true);
+    e.preventDefault(); // 
+    setError(""); // 
+    setCertificatesFound([]); // Clear previous results 
+    setActiveCertificate(null); // Clear active certificate
+    setLoading(true); // 
 
     try {
-      const response = await fetch("/api/get-certificate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+      const response = await fetch("http://localhost:5000/api/certificates?email=" + encodeURIComponent(email), { // 
+        method: "GET", // 
+        headers: { "Content-Type": "application/json" }, // 
       });
 
-      const data = await response.json();
+      const data = await response.json(); // 
 
-      if (data.success) {
-        setCertificateURL(data.certificateURL);
+      if (response.ok && data.success) { // 
+        // Sort certificates by issuedDate in descending order (most recent first)
+        const sortedCertificates = data.certificates.sort((a, b) => 
+            new Date(b.issuedDate) - new Date(a.issuedDate)
+        );
+        setCertificatesFound(sortedCertificates);
+        setActiveCertificate(sortedCertificates[0]); // Set the most recent as active by default
       } else {
-        setError("Certificate not found. Please check your email.");
+        setError(data.message || "No certificates found. Please check your email or try again later."); // 
+        setCertificatesFound([]); // 
+        setActiveCertificate(null);
       }
     } catch (err) {
-      console.error(err);
-      setError("Something went wrong. Please try again later.");
+      console.error(err); // 
+      setError("Something went wrong. Please try again later."); // 
     } finally {
-      setLoading(false);
+      setLoading(false); // 
     }
   };
 
@@ -44,12 +52,10 @@ const Certificate = () => {
           {/* Header Section */}
           <div className="bg-gradient-to-r from-black to-gray-800 px-8 py-10 text-center relative overflow-hidden">
             {/* Background Pattern */}
-            <div className="absolute inset-0 opacity-10">
-              <div className="absolute inset-0" style={{
-                backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='7' cy='7' r='7'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
-              }}></div>
-            </div>
-            
+            <div className="absolute inset-0 opacity-10" style={{
+              backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='7' cy='7' r='7'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
+            }}></div>
+
             {/* Certificate Icon */}
             <div className="relative mb-4">
               <div className="inline-flex items-center justify-center w-20 h-20 bg-white/20 rounded-2xl backdrop-blur-sm">
@@ -63,12 +69,12 @@ const Certificate = () => {
                 </svg>
               </div>
             </div>
-            
+
             <h1 className="text-3xl sm:text-4xl font-bold text-white mb-2">
-              Download Certificate
+              Download Certificate(s)
             </h1>
             <p className="text-white/80 text-lg">
-              Enter your email to retrieve your certificate
+              Enter your email to retrieve your certificate(s)
             </p>
           </div>
 
@@ -112,7 +118,7 @@ const Certificate = () => {
                 {loading ? (
                   <div className="flex items-center justify-center space-x-2">
                     <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                    <span>Fetching Certificate...</span>
+                    <span>Fetching Certificate(s)...</span>
                   </div>
                 ) : (
                   <div className="flex items-center justify-center space-x-2">
@@ -124,7 +130,7 @@ const Certificate = () => {
                         d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                       />
                     </svg>
-                    <span>Get My Certificate</span>
+                    <span>Get My Certificate(s)</span>
                   </div>
                 )}
               </button>
@@ -147,8 +153,8 @@ const Certificate = () => {
               </div>
             )}
 
-            {/* Success Message */}
-            {certificateURL && (
+            {/* Success Message and Certificate Display */}
+            {activeCertificate && ( // Render only if an active certificate is selected
               <div className="mt-6 p-6 bg-green-50 border border-green-200 rounded-xl text-center">
                 <div className="mb-4">
                   <div className="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-3">
@@ -168,23 +174,55 @@ const Certificate = () => {
                     Your certificate is ready for download
                   </p>
                 </div>
-                
-                <a
-                  href={certificateURL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center space-x-2 bg-black text-white px-8 py-3 rounded-xl font-semibold hover:bg-gray-800 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
-                >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                    />
-                  </svg>
-                  <span>Download Certificate</span>
-                </a>
+
+                {/* Display active certificate details */}
+                <div className="space-y-4">
+                    <div className="pb-4"> {/* Removed border-t from here */}
+                        <p className="text-gray-800 font-semibold mb-2 text-lg">{activeCertificate.eventName} Certificate</p>
+                        <a
+                          href={activeCertificate.certificateURL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center space-x-2 bg-black text-white px-8 py-3 rounded-xl font-semibold hover:bg-gray-800 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+                        >
+                          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                            />
+                          </svg>
+                          <span>Download Certificate</span>
+                        </a>
+                        {activeCertificate.verificationCode && <p className="text-sm text-gray-500 mt-2">Verification Code: {activeCertificate.verificationCode}</p>}
+                        {activeCertificate.issuedDate && <p className="text-sm text-gray-500 mt-1">Issued: {new Date(activeCertificate.issuedDate).toLocaleDateString()}</p>}
+                    </div>
+                </div>
+
+                {/* Navigation for other certificates (if more than one) */}
+                {certificatesFound.length > 1 && (
+                    <div className="mt-6 border-t pt-6 border-gray-200">
+                        <p className="text-gray-700 font-semibold mb-3">Other Certificates:</p>
+                        <div className="flex flex-wrap justify-center gap-3">
+                            {certificatesFound.map((cert) => (
+                                // Render a button for each certificate
+                                <button
+                                    key={cert._id} // Use MongoDB _id for unique key
+                                    onClick={() => setActiveCertificate(cert)}
+                                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200
+                                        ${activeCertificate && activeCertificate._id === cert._id
+                                            ? 'bg-black text-white shadow-md'
+                                            : 'bg-gray-100 text-gray-800 hover:bg-gray-200'
+                                        }`}
+                                >
+                                    {cert.eventName}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+                )}
+
               </div>
             )}
           </div>
@@ -200,5 +238,4 @@ const Certificate = () => {
     </div>
   );
 };
-
 export default Certificate;

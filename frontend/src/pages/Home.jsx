@@ -7,12 +7,12 @@ const Home = () => {
 
   useEffect(() => {
     setIsLoaded(true);
-    
+
   }, []);
 
   return (
     <div id='home' className="relative h-screen w-full overflow-hidden bg-black text-white font-sans">
-            
+
       {/* Radial Gradient Overlay */}
       <div className="absolute inset-0 z-5 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(255,255,255,0.08),rgba(0,0,0,0.2))]" />
 
@@ -22,23 +22,23 @@ const Home = () => {
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-[15vw] font-black text-white opacity-[0.02] select-none whitespace-nowrap">
           INNOVATION
         </div>
-        
+
         {/* Geometric Shapes */}
         <div className="absolute top-16 right-16 w-40 h-40 border border-white opacity-[0.08] rotate-45" />
         <div className="absolute bottom-20 left-12 w-32 h-32 border border-white opacity-[0.05] rounded-full" />
         <div className="absolute top-1/3 left-4 w-1 h-40 bg-white opacity-15" />
         <div className="absolute top-20 left-1/4 w-48 h-48 border border-white opacity-[0.03] rounded-full" />
         <div className="absolute bottom-32 right-1/4 w-2 h-60 bg-white opacity-10 transform rotate-12" />
-        
+
         {/* Grid Pattern */}
-        <div className="absolute top-0 left-0 w-full h-full opacity-[0.02]" 
+        <div className="absolute top-0 left-0 w-full h-full opacity-[0.02]"
              style={{
                backgroundImage: `
                  linear-gradient(white 1px, transparent 1px),
                  linear-gradient(90deg, white 1px, transparent 1px)
                `,
                backgroundSize: '80px 80px'
-             }} 
+             }}
         />
       </div>
 
@@ -59,9 +59,9 @@ const Home = () => {
         {/* Subtitle */}
         <div className={`mb-12 transition-all duration-1000 delay-500 ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
           <p className="text-lg md:text-xl font-light tracking-wide text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            Welcome to the official hub for the Indian Society for Technical Education chapter at 
+            Welcome to the official hub for the Indian Society for Technical Education chapter at
             <br />
-            <span className="font-medium">Mar Athanasius College of Engineering</span>
+            <span className="font-medium">Mar Athanasius College of Engineering, Kothamangalam</span> {/* <-- MODIFIED HERE */}
           </p>
         </div>
 

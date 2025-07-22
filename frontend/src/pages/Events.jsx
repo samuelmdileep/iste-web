@@ -1,28 +1,75 @@
 // src/pages/Events.jsx
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import EventCard from '../components/EventCard';
+import EventDetailModal from '../components/EventDetailModal';
 
 const Events = () => {
-  const eventsList = [
-    {
-      id: 1,
-      title: 'Community Meetup',
-      date: '2023-10-15',
-      description: 'Join us for a community meetup to discuss upcoming projects and initiatives. Connect with like-minded individuals and share ideas.',
-    },
-    {
-      id: 2,
-      title: 'Annual Fundraiser',
-      date: '2023-11-20',
-      description: 'Help us raise funds for our annual charity event. Your support makes a difference in our community and beyond.',
-    },
-    {
-      id: 3,
-      title: 'Workshop on Web Development',
-      date: '2023-12-05',
-      description: 'A hands-on workshop to learn the latest in web development technologies. Perfect for beginners and experienced developers.',
-    },
-  ];
+  const [eventsList, setEventsList] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [page, setPage] = useState(1);
+  const [hasMore, setHasMore] = useState(true);
+  const [initialLoadLimit] = useState(3);
+  const [loadMoreLimit] = useState(6);
+
+  const [selectedEvent, setSelectedEvent] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  // Function to fetch events
+  const fetchEvents = async (pageToLoad, currentEvents) => {
+    setLoading(true);
+    setError(null);
+    try {
+      const limit = pageToLoad === 1 ? initialLoadLimit : loadMoreLimit;
+      const skip = pageToLoad === 1 ? 0 : currentEvents.length;
+
+      const response = await fetch(`http://localhost:5000/api/events?limit=${limit}&skip=${skip}&sortBy=dateDesc`);
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      const data = await response.json();
+
+      setEventsList(prevEvents => {
+        const newEvents = pageToLoad === 1 ? data.events : [...prevEvents, ...data.events];
+        return newEvents.sort((a, b) => new Date(b.date) - new Date(a.date));
+      });
+      setHasMore(data.hasMore);
+    } catch (err) {
+      console.error("Failed to fetch events:", err);
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Initial load on component mount
+  useEffect(() => {
+    fetchEvents(1, []); // Load initial events on component mount
+  }, []);
+
+  // Handler for "View All Events" button
+  const handleViewAllEvents = () => {
+    setPage(prevPage => prevPage + 1);
+    fetchEvents(page + 1, eventsList);
+  };
+
+  // NEW: Handler for "Show Less" button
+  const handleShowLess = () => {
+    setPage(1); // Reset to page 1
+    fetchEvents(1, []); // Re-fetch only the initial set of events
+    setHasMore(true); // Assume there might be more events if we're showing less
+  };
+
+  // Handler for "Learn More" on EventCard
+  const handleLearnMoreClick = (event) => {
+    setSelectedEvent(event);
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setSelectedEvent(null);
+  };
 
   return (
     <div id='events' className="min-h-screen bg-gradient-to-br from-gray-50 to-white py-8 px-4 sm:px-6 lg:px-8">
@@ -37,23 +84,51 @@ const Events = () => {
             Discover amazing events designed to inspire, connect, and empower our community
           </p>
         </div>
-        
+
         {/* Events Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8 lg:gap-10">
-          {eventsList.map(event => (
-            <EventCard key={event.id} event={event} />
-          ))}
-        </div>
-        
-        {/* Call to action */}
-        <div className="text-center mt-16 sm:mt-20">
-          <button className="px-8 py-4 bg-black text-white rounded-full text-lg font-semibold hover:bg-gray-800 transition-all duration-300 hover:scale-105 shadow-xl hover:shadow-2xl">
-            View All Events
-          </button>
+        {loading && eventsList.length === 0 ? (
+            <div className="text-center text-lg">Loading events...</div>
+        ) : error ? (
+            <div className="text-center text-red-600 text-lg">Error: {error}</div>
+        ) : eventsList.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8 lg:gap-10">
+                {eventsList.map(event => (
+                    <EventCard key={event._id} event={event} onLearnMoreClick={handleLearnMoreClick} />
+                ))}
+            </div>
+        ) : (
+            <p className="col-span-full text-center text-gray-700 text-xl">No events found at the moment. Check back later!</p>
+        )}
+
+
+        {/* Call to action buttons */}
+        <div className="text-center mt-16 sm:mt-20 flex justify-center gap-4"> {/* Added flex and gap for buttons */}
+            {hasMore && ( // Only show "View All Events" button if there are more events to load
+                <button
+                    onClick={handleViewAllEvents}
+                    disabled={loading}
+                    className="px-8 py-4 bg-black text-white rounded-full text-lg font-semibold hover:bg-gray-800 transition-all duration-300 hover:scale-105 shadow-xl hover:shadow-2xl disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                    {loading && page > 1 ? 'Loading More...' : 'View All Events'}
+                </button>
+            )}
+
+            {/* NEW: Show Less button */}
+            {eventsList.length > initialLoadLimit && ( // Show only if more than initial events are displayed
+                <button
+                    onClick={handleShowLess}
+                    disabled={loading}
+                    className="px-8 py-4 bg-gray-200 text-gray-800 rounded-full text-lg font-semibold hover:bg-gray-300 transition-all duration-300 hover:scale-105 shadow-xl hover:shadow-2xl disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                    Show Less
+                </button>
+            )}
         </div>
       </div>
+
+      {/* Event Detail Modal */}
+      {isModalOpen && <EventDetailModal event={selectedEvent} onClose={handleCloseModal} />}
     </div>
   );
 };
-
 export default Events;

@@ -1,6 +1,10 @@
 const mongoose = require('mongoose');
 
 const userSchema = new mongoose.Schema({
+    name: { // Added name field
+        type: String,
+        required: true
+    },
     username: {
         type: String,
         required: true,
@@ -17,7 +21,8 @@ const userSchema = new mongoose.Schema({
     },
     user_level: {
         type: String,
-        required: true
+        required: true,
+        default: 'member' // Added a default value as per auth.js logic
     },
     createdAt: {
         type: Date,
