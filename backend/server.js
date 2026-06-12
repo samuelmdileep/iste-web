@@ -12,11 +12,28 @@ dotenv.config();
 
 const app = express();
 
-// Add CORS middleware
+// Add CORS middleware with proper configuration
 app.use(cors({
-  origin: ['https://iste-mace-website-frontend.onrender.com', 'http://localhost:3000'],
-  credentials: true
+  origin: function(origin, callback) {
+    const allowedOrigins = [
+      'https://iste-mace-website-frontend.onrender.com',
+      'http://localhost:3000',
+      'http://localhost:5173'
+    ];
+    
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
 }));
+
+// Handle preflight requests
+app.options('*', cors());
 
 app.use(express.json());
 

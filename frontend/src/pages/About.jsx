@@ -15,22 +15,31 @@ const About = () => {
       try {
         // Fetch Core Team members
         const coreResponse = await fetch('https://iste-mace-backend.onrender.com/api/team-members?memberType=core-team&sortBy=orderAsc');
+        if (!coreResponse.ok) {
+          throw new Error(`HTTP error! status: ${coreResponse.status}`);
+        }
         const coreData = await coreResponse.json();
-        setCoreTeam(coreData.teamMembers);
+        setCoreTeam(coreData.teamMembers || []);
 
         // Fetch Subcommittee Members
         const subcomResponse = await fetch('https://iste-mace-backend.onrender.com/api/team-members?memberType=subcommittee&sortBy=orderAsc');
+        if (!subcomResponse.ok) {
+          throw new Error(`HTTP error! status: ${subcomResponse.status}`);
+        }
         const subcomData = await subcomResponse.json();
-        setSubcommittee(subcomData.teamMembers);
+        setSubcommittee(subcomData.teamMembers || []);
 
         // Fetch Faculty Advisors
         const facultyResponse = await fetch('https://iste-mace-backend.onrender.com/api/team-members?memberType=faculty&sortBy=orderAsc');
+        if (!facultyResponse.ok) {
+          throw new Error(`HTTP error! status: ${facultyResponse.status}`);
+        }
         const facultyData = await facultyResponse.json();
-        setFaculty(facultyData.teamMembers);
+        setFaculty(facultyData.teamMembers || []);
 
       } catch (err) {
+        console.error("Error fetching team members:", err);
         setError(err.message);
-        console.error("Error fetching team members by type:", err);
       } finally {
         setLoading(false);
       }
