@@ -12,7 +12,7 @@ ISTE MACE website built with MERN stack. Features club info, events, membership,
     ```
     * Back End (backend/.env)
     ```
-    MONGODB_URI=mongodb://localhost:27017/yourdbname
+    MONGO_URI=mongodb://localhost:27017/yourdbname
     JWT_SECRET=your_jwt_secret
     PORT=5000
     ```

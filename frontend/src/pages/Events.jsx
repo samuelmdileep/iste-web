@@ -91,9 +91,15 @@ const Events = () => {
         ) : error ? (
             <div className="text-center text-red-600 text-lg">Error: {error}</div>
         ) : eventsList.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8 lg:gap-10">
+            <div className={`grid gap-6 sm:gap-8 lg:gap-10 ${
+              eventsList.length === 1 
+                ? 'justify-items-center' 
+                : 'grid-cols-1 md:grid-cols-2 xl:grid-cols-3'
+            }`}>
                 {eventsList.map(event => (
-                    <EventCard key={event._id} event={event} onLearnMoreClick={handleLearnMoreClick} />
+                    <div key={event._id} className={eventsList.length === 1 ? 'w-full max-w-sm' : ''}>
+                      <EventCard event={event} onLearnMoreClick={handleLearnMoreClick} />
+                    </div>
                 ))}
             </div>
         ) : (
@@ -102,7 +108,7 @@ const Events = () => {
 
 
         {/* Call to action buttons */}
-        <div className="text-center mt-16 sm:mt-20 flex justify-center gap-4"> {/* Added flex and gap for buttons */}
+        <div className="text-center mt-16 sm:mt-20 flex justify-center gap-4">
             {hasMore && ( // Only show "View All Events" button if there are more events to load
                 <button
                     onClick={handleViewAllEvents}

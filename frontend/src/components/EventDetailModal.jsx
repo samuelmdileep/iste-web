@@ -37,7 +37,7 @@ const EventDetailModal = ({ event, onClose }) => {
         <img
           src={event.imageURL || DEFAULT_EVENT_IMAGE} // Use event.imageURL, or the specified default if event.imageURL is falsy
           alt={event.title}
-          className="w-full h-48 object-cover rounded-md mb-6"
+          className="w-full h-full object-cover rounded-md mb-6"
           onError={handleImageError} // Call the error handler if image fails to load (e.g., broken URL)
         />
 

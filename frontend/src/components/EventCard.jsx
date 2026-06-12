@@ -3,7 +3,7 @@ import React from 'react';
 
 // Add onLearnMoreClick prop
 const EventCard = ({ event, onLearnMoreClick }) => {
-  const { title, date, description } = event; // Destructure all necessary event properties
+  const { title, date, description, imageURL } = event; // Destructure all necessary event properties
 
   // Format date for display
   const formattedDate = new Date(date).toLocaleDateString('en-US', {
@@ -17,10 +17,23 @@ const EventCard = ({ event, onLearnMoreClick }) => {
       {/* Gradient overlay that appears on hover */}
       <div className="absolute inset-0 bg-gradient-to-br from-black/5 to-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
+      {/* Event Poster Image */}
+      {imageURL && (
+        <div className="relative overflow-hidden bg-gray-200">
+          <img
+            src={imageURL}
+            alt={title}
+            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+          />
+          {/* Dark overlay on hover */}
+          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-500"></div>
+        </div>
+      )}
+
       {/* Content */}
       <div className="relative p-6 sm:p-8">
         {/* Title */}
-        <h3 className="text-xl sm:text-2xl font-bold text-black mb-3 group-hover:text-gray-800 transition-colors duration-300">
+        <h3 className="text-xl sm:text-2xl font-bold text-black mb-3 group-hover:text-gray-800 transition-colors duration-300 line-clamp-2">
           {title}
         </h3>
 
@@ -34,13 +47,8 @@ const EventCard = ({ event, onLearnMoreClick }) => {
               d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
             />
           </svg>
-          <span className="text-sm sm:text-base font-medium">{formattedDate}</span> {/* Use formattedDate */}
+          <span className="text-sm sm:text-base font-medium">{formattedDate}</span>
         </div>
-
-        {/* Description */}
-        <p className="text-gray-700 text-sm sm:text-base leading-relaxed mb-6 line-clamp-3 group-hover:text-gray-900 transition-colors duration-300">
-          {description}
-        </p>
 
         {/* Action button */}
         <div className="flex justify-end">

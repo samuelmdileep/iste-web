@@ -26,7 +26,7 @@ A brief description of your project.
 Create a `.env` file in the root of the project and add the following:
 
 ```
-MONGODB_URI=mongodb://localhost:27017/yourdbname
+MONGO_URI=mongodb://localhost:27017/yourdbname
 JWT_SECRET=your_jwt_secret
 PORT=5000
 ```
