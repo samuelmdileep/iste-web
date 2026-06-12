@@ -14,7 +14,7 @@ const About = () => {
       setError(null);
       try {
         // Fetch Core Team members
-        const coreResponse = await fetch('https://iste-mace-backend.onrender.com/api/team-members?memberType=core-team&sortBy=orderAsc');
+        const coreResponse = await fetch('https://iste-mace-website.onrender.com/api/team-members?memberType=core-team&sortBy=orderAsc');
         if (!coreResponse.ok) {
           throw new Error(`HTTP error! status: ${coreResponse.status}`);
         }
@@ -22,7 +22,7 @@ const About = () => {
         setCoreTeam(coreData.teamMembers || []);
 
         // Fetch Subcommittee Members
-        const subcomResponse = await fetch('https://iste-mace-backend.onrender.com/api/team-members?memberType=subcommittee&sortBy=orderAsc');
+        const subcomResponse = await fetch('https://iste-mace-website.onrender.com/api/team-members?memberType=subcommittee&sortBy=orderAsc');
         if (!subcomResponse.ok) {
           throw new Error(`HTTP error! status: ${subcomResponse.status}`);
         }
@@ -30,7 +30,7 @@ const About = () => {
         setSubcommittee(subcomData.teamMembers || []);
 
         // Fetch Faculty Advisors
-        const facultyResponse = await fetch('https://iste-mace-backend.onrender.com/api/team-members?memberType=faculty&sortBy=orderAsc');
+        const facultyResponse = await fetch('https://iste-mace-website.onrender.com/api/team-members?memberType=faculty&sortBy=orderAsc');
         if (!facultyResponse.ok) {
           throw new Error(`HTTP error! status: ${facultyResponse.status}`);
         }

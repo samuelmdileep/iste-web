@@ -17,7 +17,7 @@ const Certificate = () => {
     setLoading(true); // 
 
     try {
-      const response = await fetch("https://iste-mace-backend.onrender.com/api/certificates?email=" + encodeURIComponent(email), { // 
+      const response = await fetch("https://iste-mace-website.onrender.com/api/certificates?email=" + encodeURIComponent(email), { // 
         method: "GET", // 
         headers: { "Content-Type": "application/json" }, // 
       });
