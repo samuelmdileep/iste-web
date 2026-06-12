@@ -14,17 +14,17 @@ const About = () => {
       setError(null);
       try {
         // Fetch Core Team members
-        const coreResponse = await fetch('http://localhost:5000/api/team-members?memberType=core-team&sortBy=orderAsc');
+        const coreResponse = await fetch('https://iste-mace-backend.onrender.com/api/team-members?memberType=core-team&sortBy=orderAsc');
         const coreData = await coreResponse.json();
         setCoreTeam(coreData.teamMembers);
 
         // Fetch Subcommittee Members
-        const subcomResponse = await fetch('http://localhost:5000/api/team-members?memberType=subcommittee&sortBy=orderAsc');
+        const subcomResponse = await fetch('https://iste-mace-backend.onrender.com/api/team-members?memberType=subcommittee&sortBy=orderAsc');
         const subcomData = await subcomResponse.json();
         setSubcommittee(subcomData.teamMembers);
 
         // Fetch Faculty Advisors
-        const facultyResponse = await fetch('http://localhost:5000/api/team-members?memberType=faculty&sortBy=orderAsc');
+        const facultyResponse = await fetch('https://iste-mace-backend.onrender.com/api/team-members?memberType=faculty&sortBy=orderAsc');
         const facultyData = await facultyResponse.json();
         setFaculty(facultyData.teamMembers);
 

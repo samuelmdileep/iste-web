@@ -23,7 +23,7 @@ const Events = () => {
       const limit = pageToLoad === 1 ? initialLoadLimit : loadMoreLimit;
       const skip = pageToLoad === 1 ? 0 : currentEvents.length;
 
-      const response = await fetch(`http://localhost:5000/api/events?limit=${limit}&skip=${skip}&sortBy=dateDesc`);
+      const response = await fetch(`https://iste-mace-backend.onrender.com/api/events?limit=${limit}&skip=${skip}&sortBy=dateDesc`);
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
